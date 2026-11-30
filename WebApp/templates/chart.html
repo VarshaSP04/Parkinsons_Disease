@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Neurodegenerative Disorder Disease — Analysis</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="../static/img/favicon.png" rel="icon">
+  <link href="../static/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../static/vendor/animate.css/animate.min.css" rel="stylesheet">
+  <link href="../static/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+  <link href="../static/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../static/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Template Main CSS File -->
+  <link href="../static/css/style.css" rel="stylesheet">
+
+  <style>
+    .analysis-card {
+      background: #1a1814;
+      border: 1px solid #37332a;
+      border-radius: 12px;
+      padding: 20px;
+      height: 100%;
+    }
+    .kpi-card {
+      background: #1a1814;
+      border: 1px solid #37332a;
+      border-left: 4px solid #cda45e;
+      border-radius: 10px;
+      padding: 18px 20px;
+      height: 100%;
+    }
+    .kpi-label {
+      color: #aaaaaa;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      color: #fff;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .chart-box {
+      width: 100%;
+      height: 360px;
+    }
+    .chart-empty {
+      height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaaaaa;
+      text-align: center;
+      padding: 20px;
+    }
+    .mode-btn {
+      border: 1px solid #cda45e;
+      color: #cda45e;
+      background: transparent;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+    }
+    .mode-btn.active,
+    .mode-btn:hover {
+      background: #cda45e;
+      color: #1a1814;
+      font-weight: 600;
+    }
+    .reset-btn {
+      border: 1px solid #6c757d;
+      color: #ccc;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+    }
+    .reset-btn:hover {
+      border-color: #dc3545;
+      color: #fff;
+      background: #dc3545;
+    }
+    .analysis-table {
+      color: #eee;
+      margin-bottom: 0;
+    }
+    .analysis-table thead th {
+      border-bottom: 1px solid #37332a;
+      color: #cda45e;
+      font-weight: 600;
+    }
+    .analysis-table td {
+      border-color: #2b2720;
+      vertical-align: middle;
+    }
+    .visual-frame {
+      background: #0c0b09;
+      border: 1px solid #37332a;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+      height: 100%;
+    }
+    .visual-frame img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: contain;
+      border-radius: 6px;
+      background: #14120f;
+    }
+    .metric-pill {
+      background: #12100d;
+      border: 1px solid #2e2a22;
+      border-radius: 8px;
+      padding: 10px 12px;
+      height: 100%;
+    }
+    .metric-pill-label {
+      color: #aaaaaa;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .metric-pill-val {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="fixed-top d-flex align-items-cente">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-lg-between">
+
+      <h1 class="col-lg-8"><a href="{{ url_for('first') }}"><span>Neurodegenerative Disorder Prediction</span></a></h1>
+
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto" href="{{ url_for('first') }}">Home</a></li>
+          <li><a class="nav-link scrollto" href="{{ url_for('login') }}">Login</a></li>
+          <li><a class="nav-link scrollto" href="{{ url_for('upload') }}">upload</a></li>
+
+          <li class="dropdown"><a href="#"><span>Test prediction</span> <i class="bi bi-chevron-right"></i></a>
+            <ul>
+              <li><a href="{{ url_for('index') }}">Test</a></li>
+            </ul>
+          </li>
+          <li class="dropdown"><a href="#"><span>Analysis</span> <i class="bi bi-chevron-right"></i></a>
+            <ul>
+              <li><a href="{{ url_for('chart') }}">Graph</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </header><!-- End Header -->
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero" class="d-flex align-items-center">
+    <div class="container position-relative text-center text-lg-start" data-aos="zoom-in" data-aos-delay="100">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1><span>Neurodegenerative Disorder Disease Prediction Using RCNN Classification</span></h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= Analysis Section ======= -->
+  <section id="book-a-table" class="book-a-table">
+    <div class="container" data-aos="fade-up">
+
+      <div class="section-title">
+        <h2>Analysis</h2>
+        <p>Visual Spiral Image Analysis &amp; Overview</p>
+      </div>
+
+      <!-- Visual Spiral Image Analysis Section -->
+      <div class="analysis-card mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+          <div>
+            <h4 class="mb-1" style="color: #cda45e;">Visual Spiral Image Analysis</h4>
+            <p class="mb-0 small text-muted">
+              Inspects stroke contours, bounding geometry, centroid, and edge tremor intensity for any uploaded spiral scan.
+            </p>
+          </div>
+          <form method="post" action="{{ url_for('analyze_on_chart') }}" enctype="multipart/form-data" class="d-flex flex-wrap align-items-center gap-2 m-0">
+            <input type="file" name="file" accept=".png,.jpg,.jpeg,.bmp" required class="form-control form-control-sm bg-dark text-light border-secondary" style="max-width: 240px;">
+            <button type="submit" class="btn btn-sm" style="background:#cda45e; color:#1a1814; font-weight:600;">
+              Analyze Spiral
+            </button>
+          </form>
+        </div>
+
+        {% if latest_visual %}
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 small">
+          <span class="badge bg-secondary">File: {{ latest_visual.filename }}</span>
+          <span class="badge bg-dark border border-secondary">{{ latest_visual.timestamp }}</span>
+          {% if latest_visual.label == 'Normal' %}
+            <span class="badge bg-info text-dark">Prediction: {{ latest_visual.label }}</span>
+          {% elif latest_visual.label == 'Stage1' %}
+            <span class="badge" style="background:#e83e8c;">Prediction: {{ latest_visual.label }}</span>
+          {% elif latest_visual.label == 'Stage2' %}
+            <span class="badge bg-warning text-dark">Prediction: {{ latest_visual.label }}</span>
+          {% else %}
+            <span class="badge bg-danger">Prediction: {{ latest_visual.label }}</span>
+          {% endif %}
+          <span class="badge bg-dark border border-warning text-warning">
+            {{ latest_visual.metrics.irregularity_level }}
+          </span>
+        </div>
+
+        {% if latest_visual.stage_description or latest_visual.visual_description %}
+        <div class="p-3 mb-3 rounded" style="background:#12100d; border-left: 4px solid #cda45e;">
+          {% if latest_visual.stage_description %}
+          <p class="mb-2 text-light">
+            <strong style="color:#cda45e;">Stage Description ({{ latest_visual.label }}):</strong>
+            {{ latest_visual.stage_description }}
+          </p>
+          {% endif %}
+          {% if latest_visual.visual_description %}
+          <p class="mb-0 small text-light" style="opacity: 0.9;">
+            <strong style="color:#00d4ff;">Spiral Analysis Summary:</strong>
+            {{ latest_visual.visual_description }}
+          </p>
+          {% endif %}
+        </div>
+        {% endif %}
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <div class="visual-frame">
+              <div class="small fw-semibold mb-2" style="color:#cda45e;">1. Original Scan</div>
+              <img src="{{ latest_visual.original_url }}" alt="Original Spiral Scan">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="visual-frame">
+              <div class="small fw-semibold mb-2" style="color:#00d4ff;">2. Contours, Bounds &amp; Centroid</div>
+              <img src="{{ latest_visual.contour_url }}" alt="Spiral Contours and Centroid Overlay">
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="visual-frame">
+              <div class="small fw-semibold mb-2" style="color:#ff9800;">3. Tremor &amp; Edge Intensity Map</div>
+              <img src="{{ latest_visual.tremor_url }}" alt="Spiral Tremor and Edge Heatmap">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-2">
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Tremor Index</div>
+              <div class="metric-pill-val" style="color:#ff9800;">{{ latest_visual.metrics.tremor_index }} / 100</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Mean Stroke Width</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.mean_stroke_width_px }} px</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Stroke Coverage</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.stroke_coverage_pct }}%</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Edge Density</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.edge_density_pct }}%</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Stroke Segments</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.contour_count }}</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Canvas Coverage</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.bounding_coverage_pct }}%</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">L/R Symmetry</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.symmetry_pct }}%</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="metric-pill">
+              <div class="metric-pill-label">Resolution</div>
+              <div class="metric-pill-val">{{ latest_visual.metrics.dimensions }}</div>
+            </div>
+          </div>
+        </div>
+        {% else %}
+        <div class="p-4 text-center rounded" style="background:#12100d; border:1px dashed #37332a;">
+          <p class="mb-1 text-light">No spiral image analyzed yet.</p>
+          <p class="mb-0 small text-muted">
+            Choose an image above and click <strong>Analyze Spiral</strong> (or run a scan on <a href="{{ url_for('upload') }}">Upload</a>) to generate contour overlays, a tremor heatmap, and stroke metrics.
+          </p>
+        </div>
+        {% endif %}
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card">
+            <div class="kpi-label">Live Scans Analyzed</div>
+            <p class="kpi-value">{{ total_live }}</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card" style="border-left-color: #00d4ff;">
+            <div class="kpi-label">Normal Detected</div>
+            <p class="kpi-value">{{ live_normal }}</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card" style="border-left-color: #ff4d4d;">
+            <div class="kpi-label">Disease Detected</div>
+            <p class="kpi-value">{{ live_disease }}</p>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="kpi-card" style="border-left-color: #e83e8c;">
+            <div class="kpi-label">Most Frequent Stage</div>
+            <p class="kpi-value" style="font-size: 1.45rem;">{{ top_stage }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data Source Toggle & Reset -->
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <button type="button" class="mode-btn" id="btn-mode-live" onclick="setChartMode('live')">
+            Live Predictions ({{ total_live }})
+          </button>
+          <button type="button" class="mode-btn" id="btn-mode-dataset" onclick="setChartMode('dataset')">
+            Dataset Baseline (296)
+          </button>
+          <span id="mode-caption" class="ms-2 text-muted small"></span>
+        </div>
+        {% if total_live > 0 %}
+        <form method="post" action="{{ url_for('reset_chart') }}" class="m-0">
+          <button type="submit" class="reset-btn">Reset Live Stats</button>
+        </form>
+        {% endif %}
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="analysis-card">
+            <h4 class="mb-3 text-center" style="color: #cda45e;">Cases by Stage</h4>
+            <div id="columnchart_values" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="analysis-card">
+            <h4 class="mb-3 text-center" style="color: #cda45e;">Disease vs Normal</h4>
+            <div id="piechart_3d" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="col-12">
+          <div class="analysis-card">
+            <h4 class="mb-3 text-center" style="color: #cda45e;">Model Accuracy Plot</h4>
+            <div id="accuracy_chart" class="chart-box"></div>
+          </div>
+        </div>
+
+        <!-- Recent Predictions -->
+        <div class="col-12">
+          <div class="analysis-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h4 class="mb-0" style="color: #cda45e;">Recent Live Predictions</h4>
+              <a href="{{ url_for('upload') }}" class="btn btn-sm" style="background:#cda45e; color:#1a1814; font-weight:600;">Run New Scan</a>
+            </div>
+            {% if recent_predictions %}
+            <div class="table-responsive">
+              <table class="table table-dark table-hover analysis-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Image File</th>
+                    <th>Predicted Stage</th>
+                    <th>Tremor Index</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in recent_predictions %}
+                  <tr>
+                    <td>{{ item.timestamp }}</td>
+                    <td>{{ item.filename }}</td>
+                    <td>
+                      {% if item.label == 'Normal' %}
+                        <span class="badge bg-info text-dark">{{ item.label }}</span>
+                      {% elif item.label == 'Stage1' %}
+                        <span class="badge" style="background:#e83e8c;">{{ item.label }}</span>
+                      {% elif item.label == 'Stage2' %}
+                        <span class="badge bg-warning text-dark">{{ item.label }}</span>
+                      {% else %}
+                        <span class="badge bg-danger">{{ item.label }}</span>
+                      {% endif %}
+                    </td>
+                    <td>
+                      {% if item.tremor_index is defined and item.tremor_index is not none %}
+                        {{ item.tremor_index }} / 100
+                      {% else %}
+                        -
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% else %}
+            <p class="mb-0 text-muted">
+              No live scans recorded yet. Go to <a href="{{ url_for('upload') }}">Upload</a> to analyze an image and populate live statistics.
+            </p>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <div class="container">
+      <div class="copyright"></div>
+      <div class="credits"></div>
+    </div>
+  </footer><!-- End Footer -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Vendor JS Files -->
+  <script src="../static/vendor/aos/aos.js"></script>
+  <script src="../static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../static/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../static/vendor/php-email-form/validate.js"></script>
+  <script src="../static/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="../static/js/main.js"></script>
+
+  <!-- Google Charts (loaded once, all 3 charts drawn cleanly) -->
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <script type="text/javascript">
+    const LIVE_COUNTS = {{ live_counts | tojson }};
+    const TOTAL_LIVE = {{ total_live | tojson }};
+    const DATASET_COUNTS = {
+      Normal: 42,
+      Stage1: 72,
+      Stage2: 102,
+      Severe: 80
+    };
+
+    let currentMode = TOTAL_LIVE > 0 ? 'live' : 'dataset';
+    let chartsReady = false;
+
+    google.charts.load('current', { packages: ['corechart'] });
+    google.charts.setOnLoadCallback(function () {
+      chartsReady = true;
+      updateModeUI();
+      drawAllCharts();
+    });
+
+    function setChartMode(mode) {
+      currentMode = mode;
+      updateModeUI();
+      if (chartsReady) {
+        drawCasesChart();
+        drawDiseasePieChart();
+      }
+    }
+
+    function updateModeUI() {
+      const liveBtn = document.getElementById('btn-mode-live');
+      const datasetBtn = document.getElementById('btn-mode-dataset');
+      const caption = document.getElementById('mode-caption');
+      liveBtn.classList.toggle('active', currentMode === 'live');
+      datasetBtn.classList.toggle('active', currentMode === 'dataset');
+      caption.textContent = currentMode === 'live'
+        ? 'Showing live scans recorded by the web app'
+        : 'Showing original dataset baseline counts';
+    }
+
+    function drawAllCharts() {
+      drawCasesChart();
+      drawDiseasePieChart();
+      drawAccuracyChart();
+    }
+
+    function drawCasesChart() {
+      const counts = currentMode === 'live' ? LIVE_COUNTS : DATASET_COUNTS;
+      const data = google.visualization.arrayToDataTable([
+        ['Stage', 'Cases', { role: 'style' }],
+        ['Normal', counts.Normal || 0, '#00d4ff'],
+        ['Stage1', counts.Stage1 || 0, '#e83e8c'],
+        ['Stage2', counts.Stage2 || 0, '#ff9800'],
+        ['Severe', counts.Severe || 0, '#ff4d4d']
+      ]);
+
+      const view = new google.visualization.DataView(data);
+      view.setColumns([
+        0,
+        1,
+        {
+          calc: 'stringify',
+          sourceColumn: 1,
+          type: 'string',
+          role: 'annotation'
+        },
+        2
+      ]);
+
+      const options = {
+        backgroundColor: 'transparent',
+        legend: { position: 'none' },
+        bar: { groupWidth: '65%' },
+        chartArea: { left: 55, top: 25, width: '82%', height: '72%' },
+        hAxis: {
+          textStyle: { color: '#ffffff', fontSize: 12 }
+        },
+        vAxis: {
+          minValue: 0,
+          textStyle: { color: '#cccccc' },
+          gridlines: { color: '#2b2720' }
+        },
+        annotations: {
+          textStyle: { color: '#ffffff', fontSize: 12, bold: true }
+        }
+      };
+
+      const chart = new google.visualization.ColumnChart(document.getElementById('columnchart_values'));
+      chart.draw(view, options);
+    }
+
+    function drawDiseasePieChart() {
+      const container = document.getElementById('piechart_3d');
+      let diseaseCount;
+      let normalCount;
+
+      if (currentMode === 'live') {
+        normalCount = LIVE_COUNTS.Normal || 0;
+        diseaseCount = (LIVE_COUNTS.Stage1 || 0) + (LIVE_COUNTS.Stage2 || 0) + (LIVE_COUNTS.Severe || 0);
+        if (normalCount + diseaseCount === 0) {
+          container.innerHTML = '<div class="chart-empty">No live scans yet. Upload an image or switch to Dataset Baseline.</div>';
+          return;
+        }
+      } else {
+        diseaseCount = 41;
+        normalCount = 69;
+      }
+
+      container.innerHTML = '';
+      const data = google.visualization.arrayToDataTable([
+        ['Category', 'Count'],
+        ['Disease', diseaseCount],
+        ['Normal', normalCount]
+      ]);
+
+      const options = {
+        backgroundColor: 'transparent',
+        is3D: true,
+        colors: ['#ff4d4d', '#00d4ff'],
+        chartArea: { left: 20, top: 20, width: '90%', height: '82%' },
+        legend: {
+          textStyle: { color: '#ffffff', fontSize: 13 }
+        }
+      };
+
+      const chart = new google.visualization.PieChart(container);
+      chart.draw(data, options);
+    }
+
+    function drawAccuracyChart() {
+      const data = new google.visualization.DataTable();
+      data.addColumn('string', 'Epochs');
+      data.addColumn('number', 'Training Accuracy');
+      data.addColumn('number', 'Testing Accuracy');
+
+      data.addRows([
+        ['10', 0.75, 0.74],
+        ['20', 0.82, 0.81],
+        ['30', 0.85, 0.86],
+        ['40', 0.92, 0.93],
+        ['50', 0.97, 0.98]
+      ]);
+
+      const options = {
+        backgroundColor: 'transparent',
+        colors: ['#cda45e', '#00d4ff'],
+        curveType: 'function',
+        pointSize: 6,
+        chartArea: { left: 65, top: 25, width: '82%', height: '68%' },
+        legend: {
+          position: 'bottom',
+          textStyle: { color: '#ffffff' }
+        },
+        hAxis: {
+          title: 'Epochs',
+          titleTextStyle: { color: '#cda45e', italic: false },
+          textStyle: { color: '#ffffff' }
+        },
+        vAxis: {
+          title: 'Accuracy',
+          minValue: 0.7,
+          maxValue: 1.0,
+          titleTextStyle: { color: '#cda45e', italic: false },
+          textStyle: { color: '#cccccc' },
+          gridlines: { color: '#2b2720' }
+        }
+      };
+
+      const chart = new google.visualization.LineChart(document.getElementById('accuracy_chart'));
+      chart.draw(data, options);
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (chartsReady) {
+          drawAllCharts();
+        }
+      }, 200);
+    });
+  </script>
+
+</body>
+
+</html>

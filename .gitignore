@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+*.bak
+*.pdf
+*.pptx
+*.docx
+WebApp/prediction_history.json
+WebApp/static/analysis/
